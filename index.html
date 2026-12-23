@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>БЛЕСК — автосервис</title>
+<meta name="claude:search" content="Сайт автосервиса «Блеск»: первый экран с кнопками звонка и маршрута, карточки услуг с ценами, преимущества, адрес и форма заявки. Демонстрационный лендинг.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F3F1;--alt:#E8E9E7;--card:#fff;--ink:#15171B;--mut:#5F6670;--line:#D5D8DB;--or:#FF7A14;--price:#B85000;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111216;--alt:#191D23;--card:#1D2127;--ink:#F4F5F6;--mut:#9BA3AE;--line:#2C323A;--price:#FF7A14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111216;--alt:#191D23;--card:#1D2127;--ink:#F4F5F6;--mut:#9BA3AE;--line:#2C323A;--price:#FF7A14;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+h1,h2,.big{font-family:Oswald,Impact,sans-serif;line-height:1.05;text-transform:uppercase}
+h2{font-size:clamp(30px,5vw,48px);margin:0 0 24px}
+.w{max-width:1100px;margin:0 auto;padding:64px 20px}
+.alt{background:var(--alt)}
+.k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}.k::before{content:"";display:inline-block;width:20px;height:2px;background:var(--or);margin-right:8px;vertical-align:middle}
+.hero{color:#fff;background:linear-gradient(0deg,#111216,transparent 45%),linear-gradient(110deg,#2a2e35 0 45%,#8a3a0c 70%,#d9601c)}
+.hero .w{padding-top:40px}
+.badge{display:inline-block;border-radius:99px;padding:3px 12px;font-size:11px;font-weight:600;background:var(--or);color:#17100a;margin-right:6px}.badge+.badge{background:#ffffff26;color:#fff}
+h1{font-size:clamp(54px,11vw,130px);margin:16px 0}
+.btn{display:inline-block;border:1px solid var(--or);background:var(--or);color:#17100a;border-radius:99px;padding:12px 24px;font-weight:600;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+.ghost{background:none;color:inherit;border-color:currentColor}
+.phone{display:block;margin-top:14px;font:700 28px Oswald,sans-serif;color:inherit;text-decoration:none}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.photo{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#3b414b,#1b1e24);color:#c5cad1;display:grid;place-items:center;font-size:13px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;transition:.25s}
+.svc{display:flex;flex-direction:column;justify-content:space-between;min-height:135px;text-align:left;cursor:pointer}.svc:hover{border-color:var(--or);transform:translateY(-3px)}
+.svc small{color:var(--mut);text-transform:uppercase;font-size:10px}.svc b{color:var(--price);font:700 20px Oswald,sans-serif}.svc span{font-weight:500}
+[hidden]{display:none!important}
+.num{color:var(--price);font:700 30px Oswald,sans-serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+ul{list-style:none;padding:0}li::before{content:"✓ ";color:var(--price)}
+input,select{display:block;width:100%;padding:12px;margin:5px 0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.cta{background:var(--or);color:#17100a}.cta .btn{background:#17100a;border-color:#17100a;color:#fff}
+footer{color:var(--mut);font-size:12px}footer.w{padding-block:24px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="w">
+<span class="badge">АВТОСЕРВИС</span><span class="badge">РЕМОНТ И ТО</span>
+<h1>Автосервис<br>«Блеск»</h1>
+<p>ТО, ходовая, шиномонтаж и кузовной ремонт<br>в одном месте.</p>
+<a class="btn" href="tel:+70000000000">Позвонить</a><a class="btn ghost" href="#where">Маршрут</a>
+<a class="phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+</div></div>
+<div class="w" style="padding-top:12px;padding-bottom:0"><div class="g"><div class="photo">Фото бокса</div><div class="photo">Фото работы</div></div></div>
+
+<section class="w" id="services">
+<div class="k">Услуги и цены</div><h2>От масла до кузова</h2>
+<div class="g" id="list" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+<button class="btn ghost" id="more" type="button" style="margin-top:14px">Ещё 2 услуги +</button>
+<p class="k" style="text-transform:none;letter-spacing:0">Цены примерные, «от»: итог зависит от машины и объёма работ.</p>
+</section>
+
+<div class="alt"><section class="w">
+<div class="k">Почему к нам</div><h2>Что вы получаете</h2>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<div class="c"><div class="num">01</div><h3>Всё в одном месте</h3>Ремонт, ТО и шиномонтаж за один визит.</div>
+<div class="c"><div class="num">02</div><h3>Без лишнего</h3>Объясняем, что и зачем делаем, и согласуем цену заранее.</div>
+<div class="c"><div class="num">03</div><h3>Поможем с запчастями</h3>Подберём и закажем нужные детали.</div>
+</div></section></div>
+
+<section class="w two" id="where">
+<div><div class="k">Как добраться</div><h2>Ваш адрес,<br>дом 1</h2>
+<ul><li>Оплата картой, наличными, по QR-коду</li><li>Возможна запись</li><li>Зона ожидания</li></ul>
+<a class="btn ghost" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Открыть Яндекс Карты</a></div>
+<form class="c" id="f"><h3>Записаться</h3>
+<label>Ваше имя<input required autocomplete="name"></label>
+<label>Телефон<input type="tel" required autocomplete="tel"></label>
+<label>Услуга<select id="sel"></select></label>
+<button class="btn">Отправить заявку</button><p id="ok" role="status">Демо: заявка никуда не отправляется.</p></form>
+</section>
+
+<div class="cta"><section class="w"><p class="big" style="font-size:clamp(44px,8vw,86px);margin:0">Машина<br>не ждёт</p><p>Позвоните, чтобы записаться или уточнить стоимость.</p><a class="btn" href="tel:+70000000000">+7 (000) 000-00-00</a></section></div>
+<footer class="w">Демо-концепт. Название, контакты и цены условные.</footer>
+
+<script>
+var S=[['Диагностика','Компьютерная диагностика',700],['ТО','Замена масла',1000],['ТО','Замена антифриза',1500],['Ходовая','Диагностика подвески',600],['Ходовая','Сход-развал',2000],['Шины','Шиномонтаж',1500],['Двигатель','Замена ремня ГРМ',6000],['Кузов','Кузовной ремонт',5000],['Тормоза','Замена колодок',1200],['Электрика','Замена аккумулятора',500]];
+var list=document.getElementById('list'),sel=document.getElementById('sel'),more=document.getElementById('more');
+S.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='c svc';b.hidden=i>7;
+b.innerHTML='<small>'+x[0]+'</small><span>'+x[1]+'</span><div>от <b>'+x[2].toLocaleString('ru-RU')+' ₽</b></div>';
+b.onclick=function(){sel.selectedIndex=i;document.getElementById('f').scrollIntoView()};list.appendChild(b);sel.add(new Option(x[1]))});
+more.onclick=function(){[].forEach.call(list.children,function(b){b.hidden=false});more.hidden=true};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').textContent='Форма заполнена. Это демо, заявка не отправлена.'};
+</script>
+</body>
+</html>
